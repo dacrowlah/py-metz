@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Contributor-facing fixes; the published package is unchanged.
+
+- The gate-files architecture test considers only files git would track (`git ls-files --cached
+  --others --exclude-standard`), so `dist/.gitignore` from `uv build` or a `.gitignore` in another
+  ignored directory no longer fails the pre-push hook. A tracked or not-ignored stray gate file still
+  fails. A listed directory entry (nested repository, submodule, link to a directory) fails it too,
+  and so do `.ignore`, `pytest.toml`, `.pytest.toml` and `.pytest.ini`, which ruff, jscpd and pytest
+  read. Plant copies are git repositories.
+- `tools.process.run_tool` removes `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`,
+  `GIT_OBJECT_DIRECTORY`, `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_COMMON_DIR`, `GIT_PREFIX`,
+  `GIT_NAMESPACE`, `GIT_CEILING_DIRECTORIES` and every `GIT_CONFIG*` variable from the environment of
+  every child process, so tests run from a hook (a push from a linked worktree) no longer act on the
+  pushing repository's config. A regression test runs one test of each affected suite with `GIT_DIR`
+  and `GIT_WORK_TREE` pointing at a decoy repository and checks the decoy is unchanged.
+
 ## 1.0.0 - 2026-12-13
 
 First release of py-metz, Sandi Metz's rules for Python, with the semantics of eslint-plugin-metz.

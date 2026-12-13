@@ -11,11 +11,15 @@ def _names(output: str) -> list[str]:
     return sorted(name for name in output.split("\0") if name)
 
 
-def listed_files(root: Path) -> tuple[str, ...]:
+def listed_names(root: Path) -> tuple[str, ...]:
     done = run_tool(LIST_FILES, root)
     if done.code != 0:
         raise RuntimeError(f"git ls-files failed: {done.output}")
-    return tuple(name for name in _names(done.output) if (root / name).is_file())
+    return tuple(_names(done.output))
+
+
+def listed_files(root: Path) -> tuple[str, ...]:
+    return tuple(name for name in listed_names(root) if (root / name).is_file())
 
 
 def _entry(root: Path, name: str) -> bytes:

@@ -1,0 +1,8 @@
+{
+  "target": "tools/.ignore",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "check_duplicates.py\n",
+  "message": "tools/.ignore is not allowed: gate configuration lives in pyproject.toml"
+}

@@ -63,6 +63,8 @@ NAMES = (
     "tests/per-file-ignores",
     "tests/ruff-ignore",
     "tests/stdlib-allowlist",
+    "tests/stray-ignore",
+    "tests/stray-pytest-toml",
     "tests/stray-ruff-toml",
     "tests/test-files-widened",
     "tests/unittest-mock",
@@ -97,6 +99,10 @@ GLOBS = (
     "**/.ruff.toml",
     "**/pyrightconfig.json",
     "**/.gitignore",
+    "pytest.toml",
+    ".pytest.toml",
+    ".pytest.ini",
+    "**/.ignore",
 )
 TWINS = (
     ("metz/function-6", "metz/function-5"),

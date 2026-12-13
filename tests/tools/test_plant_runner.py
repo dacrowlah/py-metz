@@ -3,10 +3,12 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+import pytest
 from tools.preflight import STAGES
 from tools.process import ToolRun
 from tools.prove_gates.plant import load_plant
 from tools.prove_gates.runner import run_plant
+from tools.prove_gates.workspace import init_repository
 
 from tests.support.repos import make_repo
 
@@ -138,3 +140,17 @@ def test_a_relative_root_links_the_virtual_environment_by_absolute_path(tmp_path
     run = FakeRun(".venv/bin/python", [ok()])
     run_plant(load_plant("p", {**PLANT, "expect": "pass"}), Path(os.path.relpath(tmp_path)), run)
     assert run.calls[0].seen == "marker"
+
+
+def test_the_copy_is_a_git_repository_so_git_lists_what_the_plant_added(tmp_path: Path) -> None:
+    make_repo(tmp_path, FILES)
+    run = FakeRun(".git/HEAD", [ok()])
+    run_plant(load_plant("p", {**PLANT, "expect": "pass"}), tmp_path, run)
+    seen = run.calls[0].seen
+    assert seen.startswith("ref: refs/heads/")
+
+
+def test_a_failed_git_init_names_the_command(tmp_path: Path) -> None:
+    (tmp_path / ".git").write_text("not a repository\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match=r"^git init failed: fatal: invalid gitfile format"):
+        init_repository(tmp_path)

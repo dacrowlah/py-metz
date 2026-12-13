@@ -106,5 +106,6 @@ pytest_add_cli_args_test_selection = [
   "--deselect=tests/architecture/test_gate_files.py::test_every_python_file_is_plain_ascii",
   "--deselect=tests/tools/test_hooks.py",
   "--deselect=tests/tools/test_pre_commit.py",
+  "--deselect=tests/tools/test_git_isolation.py::test_the_suites_pass_and_leave_a_decoy_repository_alone",
   "--deselect=tests/install",
 ]

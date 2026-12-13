@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from tools.narrow import dig
+from tools.process import run_tool
 
 from tests.support.architecture import (
     ROOT,
@@ -10,6 +11,7 @@ from tests.support.architecture import (
     python_files,
     stray_gate_files,
 )
+from tests.support.repos import make_repo, write_files
 
 IGNORED = ".env\n.venv/\n.preflight/\ndist/\nmutants/\n__pycache__/\n.ruff_cache/\n"
 PY_METZ = {"test-files": ["tests/**/test_*.py"]}
@@ -42,15 +44,46 @@ def test_a_widened_test_file_list_is_reported() -> None:
     assert gate_file_problems((), IGNORED, widened) == ("[tool.py-metz] changed",)
 
 
-def test_the_walk_finds_every_stray_name_and_skips_the_environment(tmp_path: Path) -> None:
-    for name in ("ruff.toml", "tests/conftest.py", ".venv/pyrightconfig.json", ".basedpyright/b"):
-        path = tmp_path / name
-        folder = path.parent
-        folder.mkdir(parents=True, exist_ok=True)
-        path.write_text("", encoding="utf-8")
-    (tmp_path / ".ruff_cache").mkdir()
-    (tmp_path / ".ruff_cache" / ".gitignore").write_text("*", encoding="utf-8")
+def test_the_listing_finds_every_stray_name_and_skips_the_environment(tmp_path: Path) -> None:
+    names = (
+        "src/a.py",
+        "ruff.toml",
+        "tests/conftest.py",
+        ".venv/pyrightconfig.json",
+        ".basedpyright/b",
+    )
+    make_repo(tmp_path, dict.fromkeys(names, ""))
+    make_repo(tmp_path, {".ruff_cache/.gitignore": "*"})
     assert sorted(stray_gate_files(tmp_path)) == [".basedpyright", "ruff.toml", "tests/conftest.py"]
+
+
+def test_a_gitignore_inside_an_ignored_directory_is_not_a_stray(tmp_path: Path) -> None:
+    make_repo(tmp_path, {".gitignore": "dist/\n.superpowers/\n", "dist/.gitignore": "*\n"})
+    write_files(tmp_path, {".superpowers/sdd/.gitignore": "*\n", "tests/ruff.toml": ""})
+    assert stray_gate_files(tmp_path) == (".gitignore", "tests/ruff.toml")
+
+
+def test_a_tracked_stray_in_an_ignored_directory_is_still_reported(tmp_path: Path) -> None:
+    make_repo(tmp_path, {".gitignore": "dist/\n", "dist/ruff.toml": ""})
+    run_tool(("git", "add", "-f", "dist/ruff.toml"), tmp_path)
+    assert stray_gate_files(tmp_path) == (".gitignore", "dist/ruff.toml")
+
+
+def test_a_stray_in_a_mutants_directory_is_reported(tmp_path: Path) -> None:
+    make_repo(tmp_path, {"tests/mutants/conftest.py": ""})
+    assert stray_gate_files(tmp_path) == ("tests/mutants/conftest.py",)
+
+
+def test_a_nested_repository_is_reported_as_a_stray(tmp_path: Path) -> None:
+    make_repo(tmp_path / "tests" / "evil", {"conftest.py": ""})
+    make_repo(tmp_path, {})
+    assert stray_gate_files(tmp_path) == ("tests/evil",)
+
+
+def test_a_linked_environment_directory_is_not_a_stray(tmp_path: Path) -> None:
+    make_repo(tmp_path, {"real/x.txt": ""})
+    (tmp_path / ".venv").symlink_to(tmp_path / "real")
+    assert stray_gate_files(tmp_path) == ()
 
 
 def test_a_present_gitignore_is_read(tmp_path: Path) -> None:

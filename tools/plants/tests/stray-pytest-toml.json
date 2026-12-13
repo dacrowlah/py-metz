@@ -1,0 +1,8 @@
+{
+  "target": ".pytest.toml",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "[pytest]\ntestpaths = [\"tests\"]\npythonpath = [\".\"]\naddopts = [\"--import-mode=importlib\", \"--junitxml=.preflight/pytest.xml\", \"-p\", \"no:cacheprovider\"]\n",
+  "message": ".pytest.toml is not allowed: gate configuration lives in pyproject.toml"
+}

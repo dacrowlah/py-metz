@@ -49,8 +49,17 @@ not fire).
 
 The gate-files rule keeps gate configuration in `pyproject.toml`: a `ruff.toml`, `.ruff.toml`,
 `pyrightconfig.json`, `.basedpyright` baseline, nested `pyproject.toml`, `.importlinter`, `conftest.py`, `setup.cfg`,
-`tox.ini`, `pytest.ini` or nested `.gitignore` anywhere in the tree fails it, and so does an edit to
+`tox.ini`, `pytest.ini`, `pytest.toml`, `.pytest.toml`, `.pytest.ini`, `.ignore` or nested `.gitignore` anywhere in the tree fails it, and so does an edit to
 the root `.gitignore` or to `[tool.py-metz]`, because each of them can switch a gate off for one file.
+
+The gate-files rule looks only at files git would track (`git ls-files --cached --others
+--exclude-standard`), so a `.gitignore` inside an ignored directory such as `dist/` is not a stray. A listed entry that is a
+directory (a nested repository, a submodule or a link to a directory) also fails the rule, except the
+environment, cache, `node_modules`, `.git` and `.preflight` directories, and a plant copy is a fresh `git init` of the listed files.
+`tools.process.run_tool` removes the git state variables (`GIT_DIR`, `GIT_WORK_TREE`,
+`GIT_INDEX_FILE`, the object directory variables, `GIT_COMMON_DIR`, `GIT_PREFIX`, `GIT_NAMESPACE`,
+`GIT_CEILING_DIRECTORIES` and `GIT_CONFIG*`) from every child, so a test run from a hook never acts on
+the hook's repository.
 
 ## Duplicate gate
 
@@ -85,7 +94,7 @@ deselects these tests because the copy it runs in is not the tree to build.
 
 ## Plants
 
-A plant is a deliberate defect that a gate must catch. A gate without a plant is unproven. The 66
+A plant is a deliberate defect that a gate must catch. A gate without a plant is unproven. The 68
 plant files live in `tools/plants/<gate>/<name>.json`; `uv run python -m tools.prove_gates --all`
 runs them, `--plant <file>` runs one file from any path, and `--if-needed` runs them only when the
 gate inputs changed.
@@ -105,7 +114,7 @@ gate inputs changed.
   then `--if-needed`.
 - Every fail plant pins a message and has a pass twin where one exists; `control/no-op`
   creates an empty module and every stage must pass.
-- Wall time with ruff 0.17.7 on a cloud container: `--all` about 1m30s for 66 plants, `tools/preflight` 6s.
+- Wall time with ruff 0.17.7 on a cloud container: `--all` about 1m30s for 68 plants, `tools/preflight` 6s.
 - The pre-commit hook has no plant: a hook is not a preflight stage, and the stages it repeats
   (format, lint, metz) are planted.
 
@@ -128,7 +137,8 @@ Configuration (`[tool.mutmut]` in `pyproject.toml`):
 - `pytest_add_cli_args_test_selection` selects `tests/` and deselects the tests that read the
   real repository tree or build it and cannot hold in the copy mutmut runs in (`mutants/`): the two
   layer import scans, the source layout scan, the plain-ASCII scan, `tests/tools/test_hooks.py`,
-  `tests/tools/test_pre_commit.py` and `tests/install`. The copy holds trampoline
+  `tests/tools/test_pre_commit.py`, `tests/install` and the decoy-repository test in
+  `tests/tools/test_git_isolation.py` (it starts a nested pytest run). The copy holds trampoline
   imports and `.meta` files in `src` and has no `.githooks`. The domain layer scan and the layout scan have fixture twins
   in `tests/architecture/test_checker_trees.py`; `test_hooks.py` and `test_pre_commit.py` read only `.githooks` and the project files, which is
   outside `source_paths`. All of them still run in preflight.
