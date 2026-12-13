@@ -1,0 +1,13 @@
+async def gather_scores(names: list[str]) -> list[int]:
+    def score(name: str) -> int:
+        return len(name)
+
+    ranked = sorted(names, key=lambda name: (len(name), name))
+    totals = [
+        score(name) * weight_for(name)
+        for name in ranked
+        if name and not name.startswith("_") and name.isidentifier()
+    ]
+    async with open_session() as session:
+        await session.flush()
+    return totals

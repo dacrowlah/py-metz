@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "import os  # noqa: F401\n",
+  "message": "`# noqa` is forbidden"
+}

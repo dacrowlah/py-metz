@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "types",
+  "expect": "fail",
+  "content": "value: int = \"text\"\n",
+  "message": "reportAssignmentType"
+}

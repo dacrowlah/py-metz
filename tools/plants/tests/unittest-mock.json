@@ -1,0 +1,8 @@
+{
+  "target": "tests/domain/test_planted.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "from unittest import mock\n",
+  "message": "uses unittest.mock"
+}

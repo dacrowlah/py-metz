@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "x: int = \"a\"  # pyright: ignore[reportAssignmentType]\n",
+  "message": "`# pyright:` is forbidden"
+}

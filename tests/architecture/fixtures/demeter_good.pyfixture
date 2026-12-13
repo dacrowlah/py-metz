@@ -1,0 +1,9 @@
+import os
+
+self.reader.read()
+os.path.join("a", "b")
+", ".join(names)
+str(value).strip()
+sorted(names).count("a")
+dict(pairs).get("a")
+super().__init__(msg)

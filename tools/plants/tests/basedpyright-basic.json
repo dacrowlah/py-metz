@@ -1,0 +1,9 @@
+{
+  "target": "pyproject.toml",
+  "mode": "replace",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "typeCheckingMode = \"basic\"",
+  "find": "typeCheckingMode = \"strict\"",
+  "message": "basedpyright must stay strict"
+}

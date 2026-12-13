@@ -1,0 +1,68 @@
+from dataclasses import dataclass
+from typing import ClassVar, NamedTuple, TypedDict
+
+from elsewhere import ImportedOptions
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RenderOptions:
+    width: int
+    height: int
+    fps: int
+    fps_cap: ClassVar[int] = 60
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class RenderRequest:
+    width: int
+    height: int
+    fps: int
+    codec: str
+    bitrate: int
+
+
+class UploadParams(TypedDict, total=False):
+    title: str
+    tags: list[str]
+
+
+class PointArgs(NamedTuple):
+    x: int
+    y: int
+
+
+class Base:
+    pass
+
+
+@dataclass
+class DerivedOpts(Base):
+    level: int
+
+
+def render(options: RenderOptions, target: str) -> None:
+    pass
+
+
+def render_too_many(options: RenderOptions, target: str, retries: int) -> None:
+    pass
+
+
+def render_request(request: RenderRequest, first: int, second: int, third: int) -> None:
+    pass
+
+
+def upload(params: UploadParams, point: PointArgs) -> None:
+    pass
+
+
+def maybe(options: RenderOptions | None, point: "PointArgs") -> None:
+    pass
+
+
+def derived(options: DerivedOpts) -> None:
+    pass
+
+
+def imported(options: ImportedOptions) -> None:
+    pass

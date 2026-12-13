@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "from planted_types import PlantedOptions\n\n\ndef planted(options: PlantedOptions) -> int:\n    return 1\n",
+  "message": "Cannot count the fields of `PlantedOptions`."
+}

@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "from dataclasses import dataclass\n\n\n@dataclass(frozen=True, slots=True)\nclass PlantedOptions:\n    a: int\n    b: int\n    c: int\n    d: int\n    e: int\n\n\ndef planted(options: PlantedOptions) -> int:\n    return options.a\n",
+  "message": "planted takes 5 parameters counting option-bag fields (max 4)"
+}

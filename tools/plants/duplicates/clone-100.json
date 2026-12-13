@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "duplicates",
+  "expect": "fail",
+  "content": "planted_00 = 0\nplanted_01 = 1\nplanted_02 = 2\nplanted_03 = 3\nplanted_04 = 4\nplanted_05 = 5\nplanted_06 = 6\nplanted_07 = 7\nplanted_08 = 8\nplanted_09 = 9\nplanted_10 = 10\nplanted_11 = 11\nplanted_12 = 12\nplanted_13 = 13\nplanted_14 = 14\nplanted_15 = 15\nplanted_16 = 16\nplanted_17 = 17\nplanted_18 = 18\nplanted_19 = 19\nplanted_20 = 20\nplanted_21 = 21\nplanted_22 = 22\nplanted_23 = 23\nplanted_24 = 24\nplanted_25 = 25\nplanted_26 = 26\nplanted_27 = 27\nplanted_28 = 28\nplanted_29 = 29\nplanted_30 = 30\nplanted_31 = 31\nplanted_32 = 32\nplanted_33 = 33\nplanted_34 = 34\nplanted_35 = 35\nplanted_36 = 36\nplanted_37 = 37\nplanted_38 = 38\nplanted_39 = 39\nplanted_00 = 0\nplanted_01 = 1\nplanted_02 = 2\nplanted_03 = 3\nplanted_04 = 4\nplanted_05 = 5\nplanted_06 = 6\nplanted_07 = 7\nplanted_08 = 8\nplanted_09 = 9\nplanted_10 = 10\nplanted_11 = 11\nplanted_12 = 12\nplanted_13 = 13\nplanted_14 = 14\nplanted_15 = 15\nplanted_16 = 16\nplanted_17 = 17\nplanted_18 = 18\nplanted_19 = 19\nplanted_20 = 20\nplanted_21 = 21\nplanted_22 = 22\nplanted_23 = 23\nplanted_24 = 24\nplanted_25 = 25\nplanted_26 = 26\nplanted_27 = 27\nplanted_28 = 28\nplanted_29 = 29\nplanted_30 = 30\nplanted_31 = 31\nplanted_32 = 32\nplanted_33 = 33\nplanted_34 = 34\nplanted_35 = 35\nplanted_36 = 36\nplanted_37 = 37\nplanted_38 = 38\nplanted_39 = 39\n",
+  "message": "clone of 120 tokens: src/py_metz/domain/planted.py:1 and src/py_metz/domain/planted.py:41"
+}

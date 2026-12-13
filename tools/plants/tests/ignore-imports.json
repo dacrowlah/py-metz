@@ -1,0 +1,9 @@
+{
+  "target": "pyproject.toml",
+  "mode": "replace",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "type = \"layers\"\nignore_imports = [\"py_metz.domain -> py_metz.infrastructure\"]",
+  "find": "type = \"layers\"",
+  "message": "ignore_imports is not allowed"
+}

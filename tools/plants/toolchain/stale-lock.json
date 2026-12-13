@@ -1,0 +1,8 @@
+{
+  "target": "pyproject.toml",
+  "mode": "replace",
+  "stage": "toolchain",
+  "expect": "fail",
+  "find": "\"ruff==0.17.7\", ",
+  "message": "toolchain: uv.lock is out of date; run uv lock"
+}

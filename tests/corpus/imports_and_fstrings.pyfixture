@@ -1,0 +1,22 @@
+from __future__ import annotations
+
+import os
+from typing import (
+    TYPE_CHECKING,
+    Final,
+)
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+
+LIMIT: Final = 3
+
+
+def describe(items: Sequence[str]) -> str:
+    import json
+
+    header = f"""items:
+{json.dumps(list(items))}
+
+done"""
+    return header + os.sep

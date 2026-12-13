@@ -1,0 +1,8 @@
+{
+  "target": "tests/domain/test_planted.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "def test_planted(mocker: object) -> None:\n    assert mocker is not None\n",
+  "message": "uses mocker"
+}

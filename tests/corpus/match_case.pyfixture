@@ -1,0 +1,8 @@
+def describe(command: object) -> str:
+    match command:
+        case {"action": "go", "where": str(where)}:
+            return where
+        case [first, *_]:
+            return str(first)
+        case _:
+            return "unknown"

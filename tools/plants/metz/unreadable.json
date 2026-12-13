@@ -1,0 +1,9 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "x = \"\u00ff\"\n",
+  "message": "Cannot read this file as UTF-8, so it cannot be checked.",
+  "encoding": "latin-1"
+}

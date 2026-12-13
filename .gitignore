@@ -1,0 +1,7 @@
+.env
+.venv/
+.preflight/
+dist/
+mutants/
+__pycache__/
+.ruff_cache/

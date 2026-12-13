@@ -1,0 +1,9 @@
+{
+  "target": "pyproject.toml",
+  "mode": "replace",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "\"E501\", \"T201\", ",
+  "find": "\"E501\", ",
+  "message": "ruff ignore list changed"
+}

@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "import subprocess\n",
+  "message": "domain imports subprocess"
+}

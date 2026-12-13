@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "def (:\n",
+  "message": "Cannot parse this file, so it cannot be checked"
+}

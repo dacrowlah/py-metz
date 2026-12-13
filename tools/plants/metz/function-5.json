@@ -1,0 +1,7 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "pass",
+  "content": "def planted() -> int:\n    first = 1\n    second = 2\n    third = 3\n    fourth = 4\n    return first + second + third + fourth\n"
+}

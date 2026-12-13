@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "format",
+  "expect": "fail",
+  "content": "x=1\n",
+  "message": "--> src/py_metz/domain/planted.py:1:2"
+}

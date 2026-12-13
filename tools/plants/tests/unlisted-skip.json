@@ -1,0 +1,8 @@
+{
+  "target": "tests/domain/test_planted.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "import pytest\n\n\n@pytest.mark.skip(reason=\"planted skip that is not listed\")\ndef test_planted() -> None:\n    pass\n",
+  "message": "is skipped but not listed"
+}

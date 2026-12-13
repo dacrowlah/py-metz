@@ -1,0 +1,14 @@
+import unittest.mock
+from unittest import mock
+
+
+def test_patches(monkeypatch: object) -> None:
+    pass
+
+
+def test_mocks(mocker: object) -> None:
+    pass
+
+
+def helper(monkeypatch: object) -> None:
+    pass

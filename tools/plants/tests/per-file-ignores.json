@@ -1,0 +1,9 @@
+{
+  "target": "pyproject.toml",
+  "mode": "replace",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "\"tools/process.py\" = [\"S603\"]\n\"tools/narrow.py\" = [\"S101\"]\n",
+  "find": "\"tools/process.py\" = [\"S603\"]\n",
+  "message": "per-file-ignores changed"
+}

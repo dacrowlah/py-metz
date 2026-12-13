@@ -1,0 +1,8 @@
+{
+  "target": "ruff.toml",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "extend = \"./pyproject.toml\"\n",
+  "message": "ruff.toml is not allowed: gate configuration lives in pyproject.toml"
+}

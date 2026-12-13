@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "lint",
+  "expect": "fail",
+  "content": "print(\"planted\")\n",
+  "message": "T201"
+}

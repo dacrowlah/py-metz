@@ -1,0 +1,8 @@
+{
+  "target": ".python-version",
+  "mode": "create",
+  "stage": "toolchain",
+  "expect": "fail",
+  "content": "3.12\n",
+  "message": ".python-version pins 3.12, expected 3.13"
+}

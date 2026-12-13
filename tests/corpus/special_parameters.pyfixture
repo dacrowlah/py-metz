@@ -1,0 +1,38 @@
+class Shapes:
+    def method(self, a: int, b: int, c: int, d: int) -> None:
+        pass
+
+    @classmethod
+    def build(cls, a: int, b: int, c: int, d: int, e: int) -> None:
+        pass
+
+    @staticmethod
+    def static(a: int, b: int, c: int, d: int) -> None:
+        pass
+
+    @staticmethod
+    def static_self(self: int, a: int, b: int, c: int, d: int) -> None:
+        pass
+
+
+def outside(self: int, a: int, b: int, c: int, d: int) -> None:
+    pass
+
+
+def positional_only(a: int, b: int, /, c: int, *, d: int, e: int) -> None:
+    pass
+
+
+def variadic(a: int, b: int, *args: int, **kwargs: int) -> None:
+    pass
+
+
+def variadic_over(a: int, b: int, c: int, *args: int, **kwargs: int) -> None:
+    pass
+
+
+def generic[T](first: T, second: T) -> T:
+    return first
+
+
+handler = lambda a, b, c, d, e: a

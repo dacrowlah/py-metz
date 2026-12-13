@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "# metz: disable max-params -- WAIVER: planted malformed directive form\nx = 1\n",
+  "message": "only `# metz: disable-next-line"
+}

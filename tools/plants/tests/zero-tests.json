@@ -1,0 +1,7 @@
+{
+  "target": "tests",
+  "mode": "delete",
+  "stage": "tests",
+  "expect": "fail",
+  "message": "collected 0 items"
+}

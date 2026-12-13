@@ -1,0 +1,6 @@
+import unittest
+from unittest.case import TestCase
+
+
+def test_plain(tmp_path: object) -> None:
+    pass

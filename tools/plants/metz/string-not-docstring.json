@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "def planted() -> int:\n    first = 1\n    \"\"\"Planted docstring line 01.\n    Planted docstring line 02.\n    Planted docstring line 03.\n    Planted docstring line 04.\n    Planted docstring line 05.\n    Planted docstring line 06.\n    Planted docstring line 07.\n    Planted docstring line 08.\n    Planted docstring line 09.\n    Planted docstring line 10.\n    Planted docstring line 11.\n    \"\"\"\n    second = 2\n    third = 3\n    fourth = 4\n    return first + second + third + fourth\n",
+  "message": "planted has 17 counted lines (max 5)"
+}

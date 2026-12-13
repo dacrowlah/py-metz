@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+tools/preflight
+uv run --locked python -m tools.prove_gates --if-needed

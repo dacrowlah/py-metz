@@ -1,0 +1,23 @@
+#!/bin/sh
+set -euf
+root=$(git rev-parse --show-toplevel)
+work=$(cd "$(mktemp -d)" && pwd)
+names="$work/names"
+snapshot="$work/snapshot"
+mkdir "$snapshot"
+trap 'rm -rf "$work"' EXIT
+unset GIT_LITERAL_PATHSPECS
+git diff --cached --name-only --diff-filter=ACMRT -z -- ':(glob)**/*.py' > "$names"
+if [ ! -s "$names" ]; then
+  exit 0
+fi
+git checkout-index --all --prefix="$snapshot/"
+cd "$snapshot"
+export PYTHONPATH="$snapshot/src"
+check() {
+  xargs -0 uv run --locked --project "$root" "$@" -- < "$names" || exit 1
+}
+check ruff format --check
+check ruff check
+check python -m py_metz lint
+check python -m py_metz directives

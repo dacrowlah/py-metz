@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/application/errors.py",
+  "mode": "append",
+  "stage": "duplicates",
+  "expect": "fail",
+  "content": "# jscpd:ignore-start\n",
+  "message": "jscpd ignore comments are not allowed"
+}

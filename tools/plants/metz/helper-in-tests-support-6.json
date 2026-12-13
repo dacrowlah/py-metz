@@ -1,0 +1,8 @@
+{
+  "target": "tests/support/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "def planted() -> int:\n    first = 1\n    second = 2\n    third = 3\n    fourth = 4\n    fifth = 5\n    return first + second + third + fourth + fifth\n",
+  "message": "planted has 6 counted lines (max 5)"
+}

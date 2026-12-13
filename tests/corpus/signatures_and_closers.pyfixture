@@ -1,0 +1,18 @@
+def wrapped_signature(
+    first_value: int,
+    second_value: int,
+    *,
+    scale: int = 1,
+) -> dict[str, int]:
+    result = {
+        "first": first_value * scale,
+        "second": second_value * scale,
+    }
+    if (
+        result["first"] > result["second"]
+        and scale > 1
+        and first_value != second_value
+        and scale < 100
+    ):
+        return result
+    return {}

@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "# metz: disable-next-line no-such-rule -- WAIVER: planted unknown rule for the directive gate\nx = 1\n",
+  "message": "`no-such-rule` is not a py-metz rule"
+}

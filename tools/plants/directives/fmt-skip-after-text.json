@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "x = [1]  # why # fmt: skip\n",
+  "message": "`# fmt:` is forbidden"
+}

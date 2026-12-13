@@ -1,0 +1,27 @@
+import os  # noqa: F401
+
+value = os.sep  # type: ignore
+other = value  # type: ignore[assignment]
+again = other  # pyright: ignore[reportUnknownVariableType]
+# fmt: off
+# ruff: noqa
+# pragma: no mutate
+# metz: disable max-params
+# metz: disable-next-line max-params
+# metz: disable-next-line max-params -- legacy
+# metz: disable-next-line max-params -- WAIVER: too short
+# metz: disable-next-line no-such-rule -- WAIVER: a reason with more than twenty letters
+# metz: disable-next-line -- WAIVER: a reason with more than twenty letters
+# METZ: disable-next-line max-params -- WAIVER: a reason with more than twenty letters
+# metz: disable-next-line max-params -- WAIVER: a reason with more than twenty letters
+text = "# noqa inside a string is not a comment"
+count = 1  # why  # noqa
+items = [1]  # why # fmt: skip
+import sys  # kept # noqa: F401
+# fmt: on
+# yapf: disable
+# yapf: enable
+# reason first # metz: disable-next-line max-params -- WAIVER: a reason with more than twenty letters
+# metz: disable-next-line max-params--WAIVER: a reason with more than twenty letters
+# metz: disable-next-line max-params --WAIVER: a reason with more than twenty letters
+# metz: disable-next-line max-params-- WAIVER: a reason with more than twenty letters

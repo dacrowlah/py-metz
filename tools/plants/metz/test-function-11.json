@@ -1,0 +1,8 @@
+{
+  "target": "tests/domain/test_planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "def test_planted() -> None:\n    value_00 = 0\n    value_01 = 1\n    value_02 = 2\n    value_03 = 3\n    value_04 = 4\n    value_05 = 5\n    value_06 = 6\n    value_07 = 7\n    value_08 = 8\n    value_09 = 9\n    value_10 = 10\n",
+  "message": "test_planted has 11 counted lines (max 10)"
+}

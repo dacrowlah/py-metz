@@ -1,0 +1,26 @@
+"""Module docstring that never counts."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Report:
+    """Class docstring that never counts.
+
+    It spans lines.
+    """
+
+    title: str
+    body: str
+
+    def render(self) -> str:
+        """Method docstring that never counts."""
+        heading = f"# {self.title}"
+        return "\n".join([heading, self.body])
+
+    def banner(self) -> str:
+        return """
+first line
+
+third line
+"""

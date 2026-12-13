@@ -1,0 +1,20 @@
+# metz: disable-next-line max-params -- WAIVER: the platform callback signature takes five values
+def callback(a: int, b: int, c: int, d: int, e: int) -> None:
+    pass
+
+
+@traced
+# metz: disable-next-line max-params -- WAIVER: a waiver between decorator and def covers the function
+def decorated(a: int, b: int, c: int, d: int, e: int) -> None:
+    pass
+
+
+# metz: disable-next-line max-params -- WAIVER: a waiver above the decorator is misplaced
+@traced
+def misplaced(a: int, b: int, c: int, d: int, e: int) -> None:
+    pass
+
+
+# metz: disable-next-line max-counted-lines -- WAIVER: this waiver has no finding on the next line
+def short() -> None:
+    pass

@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "# metz: disable-next-line max-params -- WAIVER: planted waiver with no matching problem\ndef planted(a: int) -> int:\n    return a\n",
+  "message": "Unused waiver (no problems were reported from 'max-params')."
+}

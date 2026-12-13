@@ -1,0 +1,7 @@
+class Problem:
+    def render(self) -> None:
+        pass
+
+
+def parse() -> None:
+    pass

@@ -1,0 +1,7 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "pass",
+  "content": "# metz: disable-next-line max-params -- WAIVER: planted waiver covers the five parameters\ndef planted(a: int, b: int, c: int, d: int, e: int) -> int:\n    return a + b + c + d + e\n"
+}

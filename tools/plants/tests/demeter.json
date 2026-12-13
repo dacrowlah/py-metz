@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "def planted(a: int) -> int:\n    return a.b().c()\n",
+  "message": "Law of Demeter"
+}

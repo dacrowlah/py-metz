@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "# yapf: disable\nx = 1\n# yapf: enable\n",
+  "message": "`# yapf:` is forbidden"
+}

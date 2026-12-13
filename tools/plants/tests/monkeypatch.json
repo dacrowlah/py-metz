@@ -1,0 +1,8 @@
+{
+  "target": "tests/domain/test_planted.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "def test_planted(monkeypatch: object) -> None:\n    assert monkeypatch is not None\n",
+  "message": "uses monkeypatch"
+}

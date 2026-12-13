@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "def planted(self: int, a: int, b: int, c: int, d: int) -> int:\n    return self + a + b + c + d\n",
+  "message": "planted takes 5 parameters counting option-bag fields (max 4)"
+}

@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/application/ruff_runner.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "x = 1\n",
+  "message": "vendor word ruff"
+}

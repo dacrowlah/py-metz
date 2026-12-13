@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "architecture",
+  "expect": "fail",
+  "content": "from py_metz.infrastructure.filesystem import source_reader\n",
+  "message": "Clean Architecture layers BROKEN"
+}

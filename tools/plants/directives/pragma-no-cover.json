@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "X = 1  # pragma no cover\n",
+  "message": "`# pragma:` is forbidden"
+}

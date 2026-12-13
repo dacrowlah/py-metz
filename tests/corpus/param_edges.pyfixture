@@ -1,0 +1,79 @@
+from dataclasses import dataclass
+from typing import TypedDict, TypeVar, Unpack
+
+import elsewhere
+from elsewhere import ImportedKwargs
+
+
+class RenderOptions(TypedDict):
+    width: int
+    height: int
+    fps: int
+
+
+class UploadFields(TypedDict):
+    title: str
+    tags: list[str]
+
+
+@dataclass
+class GuardedOpts:
+    if True:
+        level: int
+        depth: int
+        width: int
+        height: int
+        fps: int
+
+
+BoundOptions = TypeVar("BoundOptions", bound=RenderOptions)
+Free = TypeVar("Free")
+
+
+def bare(*args, **kwargs) -> None:
+    pass
+
+
+def tupled(first: int, second: int, *args: *tuple[int, str, bytes]) -> None:
+    pass
+
+
+def homogeneous(first: int, *args: *tuple[int, ...]) -> None:
+    pass
+
+
+def unpacked(first: int, **kwargs: Unpack[UploadFields]) -> None:
+    pass
+
+
+def unpacked_imported(**kwargs: Unpack[ImportedKwargs]) -> None:
+    pass
+
+
+def bounded[P: RenderOptions](options: P, first: int, second: int) -> None:
+    pass
+
+
+def constrained[T: (RenderOptions, int)](value: T) -> None:
+    pass
+
+
+def typevar_bounded(options: BoundOptions, first: int, second: int) -> None:
+    pass
+
+
+def free_generic(value: Free) -> None:
+    pass
+
+
+def qualified(options: elsewhere.RenderOptions) -> None:
+    pass
+
+
+def guarded(options: GuardedOpts) -> None:
+    pass
+
+
+class Holder[P: RenderOptions]:
+    def method(self, options: P, extra: int) -> None:
+        pass

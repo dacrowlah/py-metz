@@ -1,0 +1,7 @@
+{
+  "target": "src/py_metz/helpers/__init__.py",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "message": "src/py_metz/helpers is not a layer or an entry module"
+}

@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+import collections.abc
+from typing import TYPE_CHECKING
+
+from py_metz.domain.problem import Problem
+
+if TYPE_CHECKING:
+    import dataclasses
+
+
+def load() -> None:
+    import functools

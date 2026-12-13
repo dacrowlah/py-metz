@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "MARKER = \"jscpd:ignore-start\"\n",
+  "message": "`# jscpd:` is forbidden"
+}

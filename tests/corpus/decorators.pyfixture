@@ -1,0 +1,19 @@
+import functools
+from collections.abc import Callable
+
+
+def traced(label: str) -> Callable[[Callable[[], int]], Callable[[], int]]:
+    def wrap(fn: Callable[[], int]) -> Callable[[], int]:
+        return functools.wraps(fn)(fn)
+
+    return wrap
+
+
+@traced("first")
+@traced(
+    "second",
+)
+def decorated() -> int:
+    total = 1
+    total += 2
+    return total

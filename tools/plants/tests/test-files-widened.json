@@ -1,0 +1,9 @@
+{
+  "target": "pyproject.toml",
+  "mode": "replace",
+  "stage": "tests",
+  "expect": "fail",
+  "find": "test-files = [\"tests/**/test_*.py\"]",
+  "content": "test-files = [\"tests/**/test_*.py\", \"src/**/*.py\"]",
+  "message": "[tool.py-metz] changed"
+}

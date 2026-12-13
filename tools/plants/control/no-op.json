@@ -1,0 +1,6 @@
+{
+  "target": "tests/support/planted_control.py",
+  "mode": "create",
+  "stage": "*",
+  "expect": "pass"
+}

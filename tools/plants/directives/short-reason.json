@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/planted.py",
+  "mode": "create",
+  "stage": "metz",
+  "expect": "fail",
+  "content": "# metz: disable-next-line max-params -- WAIVER: too short\ndef planted(a: int) -> int:\n    return a\n",
+  "message": "waiving a rule needs `-- WAIVER: <reason of at least 20 letters or digits>`"
+}

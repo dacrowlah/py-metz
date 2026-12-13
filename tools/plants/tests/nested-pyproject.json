@@ -1,0 +1,8 @@
+{
+  "target": "src/py_metz/domain/pyproject.toml",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "[tool.ruff]\nline-length = 400\n",
+  "message": "src/py_metz/domain/pyproject.toml is not allowed: gate configuration lives in pyproject.toml"
+}

@@ -1,0 +1,110 @@
+[project]
+name = "py-metz"
+version = "1.0.0"
+description = "Sandi Metz's rules for Python: counted-line limits, parameter limits and reasoned waivers."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ryan Crowley" }]
+keywords = ["sandi-metz", "linter", "code-quality", "static-analysis", "python", "ruff"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: POSIX",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Quality Assurance",
+]
+requires-python = ">=3.13,<3.14"
+dependencies = ["ruff>=0.17.7,<0.18"]
+
+[project.urls]
+Homepage = "https://github.com/dacrowlah/py-metz"
+Source = "https://github.com/dacrowlah/py-metz"
+Issues = "https://github.com/dacrowlah/py-metz/issues"
+Changelog = "https://github.com/dacrowlah/py-metz/blob/main/CHANGELOG.md"
+
+[project.scripts]
+py-metz = "py_metz.composition_root:run"
+
+[dependency-groups]
+dev = ["ruff==0.17.7", "basedpyright==1.40.2", "import-linter==2.17", "pytest==9.2.0", "mutmut==3.10.0"]
+
+[tool.ruff]
+required-version = "==0.17.7"
+target-version = "py313"
+line-length = 100
+src = ["src", "tests", "tools"]
+extend-exclude = ["*.pyfixture"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "PLR0904", "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR0917", "PLR1702",
+  "E501", "COM812", "ISC001",
+  "D", "CPY", "EM101", "EM102", "TRY003",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 6
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+"src/py_metz/infrastructure/ruff/formatter.py" = ["S603"]
+"tools/process.py" = ["S603"]
+"tools/check_test_count.py" = ["S314"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"unittest.mock".msg = "Fakes over mocks: use tests/support/fakes.py."
+
+[tool.basedpyright]
+pythonVersion = "3.13"
+include = ["src", "tests", "tools"]
+typeCheckingMode = "strict"
+enableTypeIgnoreComments = false
+reportIgnoreCommentWithoutRule = "error"
+reportUnnecessaryTypeIgnoreComment = "error"
+
+[tool.py-metz]
+test-files = ["tests/**/test_*.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["--import-mode=importlib", "--junitxml=.preflight/pytest.xml", "-p", "no:cacheprovider"]
+strict = true
+empty_parameter_set_mark = "fail_at_collect"
+
+[tool.importlinter]
+root_package = "py_metz"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Clean Architecture layers"
+type = "layers"
+layers = [
+  "py_metz.composition_root",
+  "py_metz.presentation | py_metz.infrastructure",
+  "py_metz.application",
+  "py_metz.domain",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.mutmut]
+source_paths = ["src/py_metz/", "tools/", "tests/support/architecture/"]
+pytest_add_cli_args_test_selection = [
+  "tests/",
+  "--deselect=tests/architecture/test_layer_imports.py::test_domain_modules_import_only_allowed_modules",
+  "--deselect=tests/architecture/test_layer_imports.py::test_application_modules_import_only_allowed_modules",
+  "--deselect=tests/architecture/test_layout.py::test_source_tree_holds_only_layers_and_entry_modules",
+  "--deselect=tests/architecture/test_gate_files.py::test_every_python_file_is_plain_ascii",
+  "--deselect=tests/tools/test_hooks.py",
+  "--deselect=tests/tools/test_pre_commit.py",
+  "--deselect=tests/install",
+]

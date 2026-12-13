@@ -1,0 +1,8 @@
+{
+  "target": "tools/test-floor.json",
+  "mode": "create",
+  "stage": "tests",
+  "expect": "fail",
+  "content": "{\"floor\": 1000000}\n",
+  "message": "below the floor of 1000000 in tools/test-floor.json"
+}
